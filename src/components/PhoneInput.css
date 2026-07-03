@@ -1,0 +1,133 @@
+/* Input de telefono: pill con borde y glow al foco (paleta clientes) + boton de
+   pais a la izquierda. El dropdown va en un portal (position:fixed). */
+
+.phone-field {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+/* Glow cuando el numero o el boton de pais tienen foco, o el panel abierto */
+.phone-field:focus-within,
+.phone-field.is-open {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.12);
+}
+
+/* Boton de pais: bandera + prefijo + chevron, con separador fino a la derecha */
+.phone-country-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px 0 14px;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--border-strong);
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.phone-country-btn:hover { background: rgba(0, 0, 0, 0.03); }
+
+.phone-flag { font-size: 20px; line-height: 1; }
+.phone-dial { font-weight: 500; }
+.phone-chevron {
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+.phone-field.is-open .phone-chevron { transform: rotate(180deg); }
+
+/* Input del numero: ocupa el resto, sin borde propio (lo da .phone-field) */
+.phone-number {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  padding: 14px 16px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--text-primary);
+}
+.phone-number::placeholder { color: #9CA3AF; }
+
+/* ===== Dropdown (portal, position:fixed) ===== */
+.phone-dropdown {
+  position: fixed;
+  z-index: 1000;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(17, 24, 39, 0.14);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: min(340px, 60vh);
+}
+
+/* Buscador fijo arriba */
+.phone-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  flex: 0 0 auto;
+}
+.phone-search input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: transparent;
+  /* 16px MINIMO: por debajo, Safari iOS hace zoom automatico al enfocar. */
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--text-primary);
+}
+.phone-search input::placeholder { color: #9CA3AF; }
+
+/* Lista scrollable */
+.phone-options {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px;
+}
+.phone-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+}
+.phone-option.is-active { background: var(--bg-secondary); }
+.phone-option.is-selected { font-weight: 600; }
+.phone-option-name { flex: 1; min-width: 0; }
+.phone-option-dial { color: var(--text-muted); flex: 0 0 auto; }
+
+.phone-empty {
+  padding: 18px 12px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-chevron { transition: none; }
+}

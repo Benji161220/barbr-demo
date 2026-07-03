@@ -1,0 +1,125 @@
+.cropper-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(17, 24, 39, 0.55);
+}
+
+.cropper-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--bg-primary, #fff);
+  border-radius: var(--radius-lg, 16px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.cropper-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.cropper-title {
+  font-size: var(--fs-md, 16px);
+  font-weight: var(--fw-medium, 500);
+  color: var(--text-primary, #111827);
+}
+.cropper-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full, 999px);
+  color: var(--text-secondary, #6B7280);
+}
+.cropper-x:hover { background: var(--surface-hover, #F5F5F5); }
+
+.cropper-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md, 12px);
+  background: #0b0b0b;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.cropper-stage:active { cursor: grabbing; }
+
+/* Centrada en el marco (translate -50%) y desplazada por el offset (transform). */
+.cropper-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  pointer-events: none;
+  translate: -50% -50%;
+}
+
+/* Máscara: oscurece fuera del recorte; círculo para avatares (aspect 1). */
+.cropper-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.0);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+}
+.cropper-mask.is-circle {
+  border-radius: 50%;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
+}
+
+.cropper-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  color: var(--text-secondary, #6B7280);
+}
+.cropper-zoom {
+  flex: 1;
+  accent-color: var(--accent, #111827);
+}
+.cropper-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md, 12px);
+  border: 1px solid var(--border-strong, #E6E6E6);
+  color: var(--text-secondary, #6B7280);
+}
+.cropper-reset:hover { color: var(--text-primary, #111827); border-color: var(--border-hover, #D4D4D4); }
+
+.cropper-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+.cropper-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius-md, 12px);
+  font-size: var(--fs-base, 14px);
+  font-weight: var(--fw-medium, 500);
+}
+.cropper-btn.ghost {
+  background: var(--bg-primary, #fff);
+  border: 1px solid var(--border-strong, #E6E6E6);
+  color: var(--text-primary, #111827);
+}
+.cropper-btn.primary {
+  background: var(--accent, #111827);
+  color: var(--accent-foreground, #fff);
+}
+.cropper-btn:disabled { opacity: 0.55; }
